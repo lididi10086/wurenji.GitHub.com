@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora · 谁看谁心动的产品介绍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f1a;
+      color: #eef2ff;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .product-container {
+      max-width: 1280px;
+      width: 100%;
+      background: rgba(18, 26, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(90, 140, 255, 0.2);
+      border-radius: 3rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(0, 180, 255, 0.05) inset;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand i {
+      font-size: 2.5rem;
+      color: #3b9eff;
+      filter: drop-shadow(0 0 8px rgba(59, 158, 255, 0.6));
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #aad0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      background: rgba(59, 158, 255, 0.15);
+      border: 1px solid #3b9eff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #9ac7ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .badge i {
+      font-size: 0.8rem;
+      color: #3b9eff;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      align-items: center;
+    }
+
+    .image-showcase {
+      flex: 1.2;
+      min-width: 300px;
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 30px 30px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 158, 255, 0.3);
+      transition: all 0.4s;
+    }
+
+    .image-showcase:hover {
+      box-shadow: 0 35px 40px -15px rgba(0, 120, 255, 0.4), 0 0 0 1px #3b9eff;
+      transform: scale(1.01);
+    }
+
+    .image-showcase img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 16 / 10;
+      background: #16202e;
+      transition: transform 0.5s ease;
+    }
+
+    .image-showcase:hover img {
+      transform: scale(1.03);
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(0, 20, 40, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(59, 158, 255, 0.6);
+      color: #cde2ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .image-label i {
+      color: #3b9eff;
+    }
+
+    .info-panel {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .model-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #3b9eff;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(to right, #ffffff, #b8d6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .description {
+      font-size: 1.1rem;
+      color: #b0c4e0;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b9eff;
+      padding-left: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(59, 158, 255, 0.2);
+      border-radius: 1.2rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .spec-item:hover {
+      background: rgba(59, 158, 255, 0.1);
+      border-color: #3b9eff;
+    }
+
+    .spec-icon {
+      font-size: 1.6rem;
+      color: #3b9eff;
+      margin-bottom: 8px;
+    }
+
+    .spec-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .spec-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #8aa3c2;
+      margin-top: 4px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2.5rem 0 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(59, 158, 255, 0.15);
+    }
+
+    .feature-item {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(59, 158, 255, 0.05);
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(59, 158, 255, 0.1);
+    }
+
+    .feature-item i {
+      font-size: 1.4rem;
+      color: #3b9eff;
+      width: 2rem;
+      text-align: center;
+    }
+
+    .feature-text {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #d3e2ff;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-primary {
+      background: #3b9eff;
+      color: #0b0f1a;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 10px 20px -8px #3b9eff;
+      flex: 1 1 auto;
+      min-width: 180px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #5aafff;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 25px -10px #3b9eff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #eef2ff;
+      border: 1px solid #3b9eff;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 180px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(59, 158, 255, 0.1);
+      border-color: #7bbaff;
+      transform: translateY(-3px);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #617b9b;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(59, 158, 255, 0.1);
+      padding-top: 1.5rem;
+    }
+
+    .footer-note i {
+      margin-right: 6px;
+      color: #3b9eff;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem 0.5rem;
+      }
+      .product-container {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      .brand h1 {
+        font-size: 1.6rem;
+      }
+      .product-title {
+        font-size: 2.2rem;
+      }
+      .image-showcase img {
+        aspect-ratio: 4 / 3;
+      }
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .btn-primary, .btn-outline {
+        padding: 0.9rem 1.5rem;
+      }
+      .badge {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-container {
+        padding: 1.5rem 1rem;
+      }
+      .specs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .feature-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="product-container">
+    <!-- 头部 -->
+    <div class="header">
+      <div class="brand">
+        <i class="fas fa-clock"></i>
+        <h1>Aurora</h1>
+      </div>
+      <div class="badge">
+        <i class="fas fa-bolt"></i> 全新系列 · 2025
+      </div>
+    </div>
+
+    <!-- 主展示区 -->
+    <div class="hero">
+      <!-- 产品图片：智能手表 -->
+      <div class="image-showcase">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=85"
+             alt="Aurora 智能手表产品图"
+             style="object-fit: cover; width: 100%; height: 100%; display: block;"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1200&q=85';">
+        <div class="image-label">
+          <i class="fas fa-heartbeat"></i> 介绍
+        </div>
+      </div>
+
+      <!-- 信息面板 -->
+      <div class="info-panel">
+        <div class="model-name">AURORA WATCH PRO</div>
+        <h2 class="product-title">腕间智慧<br>健康随行</h2>
+        <div class="description">
+          产品的介绍。
+        </div>
+
+        <!-- 核心参数 -->
+        <div class="specs-grid">
+          <div class="spec-item">
+            <div class="spec-icon"><i class="fas fa-battery-full"></i></div>
+            <div class="spec-value">14天</div>
+            <div class="spec-label">续航时间</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="spec-value">1.5"</div>
+            <div class="spec-label">介绍</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i class="fas fa-water"></i></div>
+            <div class="spec-value">5ATM</div>
+            <div class="spec-label">防水等级</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i class="fas fa-weight-hanging"></i></div>
+            <div class="spec-value">38g</div>
+            <div class="spec-label">机身重量</div>
+          </div>
+        </div>
+
+        <!-- 功能亮点 -->
+        <div class="features">
+          <div class="feature-item">
+            <i class="fas fa-heart"></i>
+            <span class="feature-text">介绍/介绍</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-bed"></i>
+            <span class="feature-text">产品介绍</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-running"></i>
+            <span class="feature-text">产品介绍</span>
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+          <button class="btn-primary">
+            <i class="fas fa-cart-plus"></i> 立即购买
+          </button>
+          <button class="btn-outline">
+            <i class="fas fa-file-pdf"></i> 详细参数
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页脚小信息 -->
+    <div class="footer-note">
+      <span><i class="fas fa-check-circle"></i> 暂没添加</span>
+      <span><i class="fas fa-truck"></i> 通过你的脑电波发货</span>
+      <span><i class="fas fa-undo-alt"></i> 7天不准给我理由</span>
+      <span><i class="fas fa-headset"></i> 一年不质保</span>
+    </div>
+  </div>
+</body>
+</html>
